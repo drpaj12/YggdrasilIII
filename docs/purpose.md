@@ -58,7 +58,7 @@ outputs (JSON, dot, provenance maps) that other tools read.
 |---|---|---|
 | O Q1.1 Which designs does Odin III take through the VTR flow, and how do its area and speed compare with Parmys? | area, speed | QoR sweeps on the VTR benchmarks |
 | O Q1.2 Is elaboration correct on every construct the front end accepts? | correctness | micro goldens, equivalence checks, VerilogEval run |
-| O Q2.1 Which HDL statements, modules and words set the critical path and Fmax? | speed | critical-path attribution (V1.1.1) |
+| O Q2.1 Which HDL statements, modules and words set the critical path and Fmax? | speed | critical-path attribution (V1.1.1); slack walls and critical balls (`odin3-flow --walls`): how many endpoints are nearly as slow as the worst, in which HDL words, through which shared trunk |
 | O Q2.2 What is the full chain of origin of every netlist object, at every granularity, and which steps joined which constructs? | all | provenance granularity DAG (ADR D14, V1.2.0) |
 | O Q2.3 Which constructs drive area and power, not only speed? | area, power | `wyrd mux-cost` (mux bits and LUTs of each `case`, `if`, `?:` and index; area only so far) |
 | O Q2.4 Which optimizations does the end target allow that are not true for a generic target (tech mapping, partial mapping: FSM one-hot recoding, carry chains, hard blocks), and how much area and speed do they give? | area, speed | `fsm` recode, `hardmap`, `partial_map`, `lpmmap`; same HDL per target |
@@ -81,7 +81,7 @@ Purpose W2 as a three-dimensional view is carried by Heimdall III (next section)
 | Question | Measure | Experiments and features |
 |---|---|---|
 | W Q1.1 Can a sweep be rerun from its project file and give the same results? | | `wyrd run`, `wyrd.db` |
-| W Q2.1 How does a designer see which lines set the critical path, and which constructs were joined? | speed | timing view over the attribution JSON; select lateness of each mux (`wyrd mux-cost`, with a routed run) |
+| W Q2.1 How does a designer see which lines set the critical path, and which constructs were joined? | speed | timing view over the attribution JSON; select lateness of each mux (`wyrd mux-cost`, with a routed run); the slack wall report (`wyrd walls`): why a design will not go faster, and which HDL lines to change |
 | W Q3.1 What does a person need to see, at each step of the flow, to follow what the CAD did to their design? | | `wyrd-gui`, report per run |
 | W Q3.2 What does a placement look like when every atom carries its HDL origin, pairing class and criticality, so that a person can see what the packer and placer did and why? | area, speed | Wyrd placement atlas over the Norns placement corpus |
 | W Q3.3 What does a person need to see to browse the Mímir dataset and compare designs, flows and experiment arms, with how each value was obtained, down to the near-critical paths and the logic cones behind a hot HDL line? | area, speed | Wyrd Mímir browser; HDL heat, path view and fan-in/fan-out cones over Mímir timing paths and the HDL graph |
@@ -106,6 +106,7 @@ each Mímir III catalogue row can link to its page.
 | H Q1.2 Does one viewer serve both the FPGA flow and the ASIC flow of Odin III? | | planes with a `target`; ASIC planes from the silicon flow |
 | H Q2.1 Which parts of a netlist share structure, and where in the HDL are they? | | graph analytics (`heimdall analytics`): signatures, clusterings, graphlet types and instances |
 | H Q2.2 Where does switching activity sit in the design, and which HDL lines carry it? | power | activity overlay (`heimdall activity`) from Bifrost III, Odin III's vectorless pass or ACE 2.0 |
+| H Q2.3 Where is the slack wall of a design: which endpoints are nearly as slow as the worst, which HDL words and trunk make it, and where do the critical balls sit? | speed | the slack wall panel and the wall metrics (`heimdall site --walls-panels` for one run per page) |
 | H Q3.1 Can a set of benchmark pages be built once and hosted on any web host? | | `heimdall site`, `heimdall refresh` |
 
 ## Bifrost III (canopy)
@@ -196,6 +197,7 @@ ones in the Mímir roadmap; the lane 1 questions have none.
 | Mi Q1.6 Are the characteristics stable from the gate to the LUT level of the same design, or does mapping change the class? | area, speed | lane 1 holds both levels for the Loki corpora; analysis in a later lane |
 | Mi Q1.7 Which structure classes exist across the corpus, and what does each class map to downstream (LUT cone, carry chain, BLE, CLB, region)? | area, speed | E9 structure to mapping: the structure table from the HDL (ground truth) and from detectors, on MCNC, Norns VTR, Loki and the micros; structure lane (lane 3) |
 | Mi Q1.8 Do clusterings (algorithmic partitionings) of designs, or of structures, agree with the known labels and stay stable across algorithms, parameters and seeds? | area, speed | E11 clustering (k-means, agglomerative hierarchical, spectral, HDBSCAN, GMM over structure, Rent, provenance and outcome features; stability by ARI; agreement with design labels); E11b data-mining clustering |
+| Mi Q1.9 Is the slack wall a circuit characteristic: how tall is it, how many HDL words and LUTs make it, and how many seeds does each measure need? | speed | `mimir import-walls`, the `walls.*` metrics |
 | Mi Q2 Do those characteristics predict QoR and placer sensitivity, across placer families? | area, speed | later lane over the imported Norns outcomes; E5, E6 |
 | Mi Q2.1 Do the characteristics predict routed wirelength, channel width and critical-path delay, for the analytic family and for the annealing family separately? | area, speed | E5 QoR prediction per family; Norns rounds 1-7 rows, labelled by family |
 | Mi Q2.2 Do they predict how much a design gains or loses when the placer changes (analytic against annealing, and between placers inside a family)? | area, speed | E6 placer sensitivity; Norns placer-families experiments |

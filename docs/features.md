@@ -72,6 +72,7 @@ The latest tag is v1.6.0 (2026-11-09).
 | `odin3-flow`: one command from Verilog to a routed VPR result or LPM Verilog | 1.0 | [odin3-flow](https://drpaj12.github.io/odin3/odin3-flow.html) |
 | Outputs: BLIF (plain and `--vtr`), Yosys JSON, Verilog, dot, RTLIL | 1.0 | [outputs](https://drpaj12.github.io/odin3/outputs.html) |
 | Critical-path attribution of a VPR result to HDL lines | 1.1.1 | [timing-attribution](https://drpaj12.github.io/odin3/timing-attribution.html) |
+| Slack walls and critical balls (`odin3-flow --walls`): how many endpoints sit within 1, 2, 5 and 10 % of the critical path, the HDL words they belong to, the trunk the wall paths share, the break size (minimum LUT cut), the headroom sentence; from 10 or more placement seeds the criticality index, critical balls and the cruciality index; per-endpoint words and trunk LUTs from one run; terms cited | after 1.6.1 | [slack-walls](https://drpaj12.github.io/odin3/slack-walls.html) |
 | Provenance at every granularity: a two-way granularity chain with labelled joins, readable from C and Python, version 2 name maps | 1.2.0 | [provenance](https://drpaj12.github.io/odin3/provenance.html) |
 | Netlist editing API and edit events (`write_json --odin3`, `write_blif --edit-tags`) | 1.3.0 | [edit](https://drpaj12.github.io/odin3/edit.html) |
 | Graphlet and orbit counts (undirected 2 to 5 nodes, directed 2 to 4), own implementation, ORCA only as a test oracle | 1.3.0 | [graphlets](https://drpaj12.github.io/odin3/graphlets.html) |
@@ -135,6 +136,7 @@ Manual: <https://drpaj12.github.io/wyrd/>. Tutorials: [command line](https://drp
 | Wyrd III: schematic and cone views, the Norns placement atlas, the Mímir browser with HDL heat, path view, Structures and Timing tabs, Floorplan button | 0.1.0 | [gui](https://drpaj12.github.io/wyrd/gui.html), [mimir](https://drpaj12.github.io/wyrd/mimir.html) |
 | Wyrd III: `wyrd viz` forwards to Heimdall III (optional extra `viz`) | 0.1.0 | [viz](https://drpaj12.github.io/wyrd/viz.html) |
 | Wyrd III: mux cost report (`wyrd mux-cost`). Per logical mux and per HDL construct (`case`, `if`, `?:`, index): mux bits, arms (constant, duplicate, related), the LUTs the provenance map attributes to it, the LUT lower bound, and with a routed timing report the select lateness; a table or JSON for a person or an AI agent. Built on Odin III provenance; the Odin III core is unchanged | 0.1.0 | [mux-cost](https://drpaj12.github.io/wyrd/mux-cost.html) |
+| Wyrd III: slack wall report (`wyrd walls`). From an `odin3-flow --walls` run: the wall class, the headroom sentences, the wall words with their HDL lines, the trunk with its HDL source and fan-out, the break size, and with 10 or more seeds the balls and the most crucial statements; the HDL lines ranked for a designer, with pattern hints (labelled as hints) for seven HDL shapes; a table or JSON | 0.1.0 | [walls](https://drpaj12.github.io/wyrd/walls.html) |
 | Bifrost III: compile Verilog with Odin III, set inputs, step, reset, record, VCD; `wyrd sim`; Simulate tab (extra `sim`) | 0.1.0 | [simulation](https://drpaj12.github.io/wyrd/simulation.html) |
 | Bifrost III testbench mode: `wyrd tb run\|convert` on RTL, netlist or both | 0.1.0 | [testbench](https://drpaj12.github.io/wyrd/testbench.html) |
 | Bifrost III power: switching activity from a design's testbench, from Odin III's vectorless pass or from ACE 2.0 goes into VPR `--power` (FPGA) and OpenSTA through OpenROAD (ASIC), joined to HDL lines (`wyrd power run`); 48 designs have power rows | 0.1.0 | Spec `docs/specs/2026-11-06-bifrost-power-design.md` in the repository |
@@ -161,7 +163,7 @@ Mímir III (the browser reads its store). Tools: {ref}`VPR <tool-vtr>`, {ref}`AB
 {ref}`GTKWave <tool-gtkwave>` (optional).
 
 (features-heimdall)=
-## Canopy: Heimdall III (version 0.9.3)
+## Canopy: Heimdall III (version 0.10.0)
 
 Manual: [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md), and the viewer's own help page (key `?`).
 
@@ -173,6 +175,7 @@ Manual: [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md)
 | Static site of benchmarks (`heimdall site`), no server code; the Mímir III catalogue links each design that has a page | 0.9.0 | [README](https://github.com/drpaj12/heimdallIII#the-site) |
 | ASIC planes from the silicon flow; graph analytics (signatures, clusterings, graphlet types, graphlet instances) | 0.9.0 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
 | Switching-activity overlay from Bifrost III power data, Odin III's vectorless pass or ACE 2.0, on every page that has data | 0.9.1 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
+| Slack wall panel on each benchmark page: endpoint slack histogram with the 1, 2, 5 and 10 % bands, the wall words, the trunk and break size, the headroom sentence; colour by wall membership, wall word, trunk rank, and from 10 or more seeds by criticality index, ball and cruciality (`heimdall site --walls-panels` puts one run's panel on public pages) | 0.10.0 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
 | Large-design pages: the a-z80-modified CPU page (link cap of 64 per object) and OpenCores pages | 0.9.1 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
 | Pages ordered by complexity tier (micros, VerilogEval, small VTR, OpenCores, big VTR) with simpler and more complex links | 0.9.2 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
 | Switching activity joined by name on mips_16, attiny and sha3_high pages (rebuilt from one flow run each with Odin III's activity pass); output pads take the value of the net they drive | 0.9.3 | [viz](https://github.com/drpaj12/heimdallIII/blob/main/docs/user/viz.md) |
@@ -322,6 +325,7 @@ Documentation: specs in `docs/specs/` of the [repository](https://github.com/drp
 | Importers for Norns runs, Loki runs, Odin III flow output and run records | 0.1.0 | `mimir import`, `import-runs`, `import-flow` |
 | Measurers: Hutton-style structure, Rent's rule (METIS through pymetis), opt-in graphlet orbit totals | 0.1.0 | `mimir measure`, `measure-set` |
 | Near-critical and per-path timing tables; line-level HDL graph | 0.1.0 | `mimir import-timing`, `hdl-graph` |
+| Slack wall and critical ball characteristics (`walls.*` metrics with their run type and citations) from `odin3-flow --walls` runs | 0.1.0 | `mimir import-walls`, [walls](https://github.com/drpaj12/mimirIII/blob/main/docs/walls.md) |
 | Structures and detector report (Loki detectors on stored BLIFs, precision and recall) | 0.1.0 | `mimir detect`, `report` |
 | Benchmark registry `suite:design@flow` with upstream URL, commit and licence per suite; content-addressed xz blob store; snapshots restored byte for byte | 0.1.0 | `mimir bench`, `blob`, `snapshot` |
 | OpenCores suite of 16 projects and their testbenches in the registry; the catalogue with a view column linking Heimdall III pages | 0.1.0 | `docs/benchmarks/opencores.md` |
